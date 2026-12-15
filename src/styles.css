@@ -4,12 +4,19 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-	--color-brand: #5b8241;
-	--color-brandDark: #243519;
+	--color-brand: #5f8a44;
+	--color-brand-strong: #4b7134;
+	--color-brand-bright: #a3c97a;
+	--color-brand-dark: #243519;
+	--color-ink: #10130d;
+	--color-panel: var(--color-zinc-900);
+	--color-panel-2: var(--color-zinc-800);
+	--color-line: #2e3625;
 
 	--font-sans:
 		'Rethink Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
 		'Segoe UI Symbol', 'Noto Color Emoji';
+	--font-display: 'Rethink Sans', ui-sans-serif, system-ui, sans-serif;
 }
 
 /*
@@ -26,6 +33,77 @@
 	::before,
 	::backdrop,
 	::file-selector-button {
-		border-color: var(--color-gray-200, currentcolor);
+		border-color: var(--color-line, currentcolor);
+	}
+
+	html {
+		scroll-behavior: smooth;
+		color-scheme: dark;
+	}
+
+	body {
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background-color: var(--color-brand);
+		color: #fff;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-brand-bright);
+		outline-offset: 3px;
+	}
+}
+
+@layer components {
+	.display-title {
+		@apply font-display font-extrabold uppercase leading-[0.95] tracking-tight;
+	}
+
+	.btn {
+		@apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 font-display text-base font-semibold uppercase tracking-wider transition duration-200;
+	}
+
+	.btn-primary {
+		@apply bg-brand-strong text-white shadow-lg shadow-brand/20 hover:-translate-y-0.5 hover:bg-[#588041] hover:shadow-xl hover:shadow-brand/25;
+	}
+
+	.btn-secondary {
+		@apply border border-panel-2 bg-panel/80 text-zinc-200 hover:-translate-y-0.5 hover:border-zinc-500 hover:bg-panel-2 hover:text-white;
+	}
+
+	.panel {
+		@apply rounded-sm border border-line bg-panel/80 backdrop-blur-sm;
+	}
+}
+
+@layer utilities {
+	.text-balance {
+		text-wrap: balance;
+	}
+
+	/* Thin diagonal hazard stripe used for experimental download cards. */
+	.hazard-stripe {
+		background-image: repeating-linear-gradient(
+			135deg,
+			transparent 0 10px,
+			rgb(0 0 0 / 0.45) 10px 16px
+		);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
 	}
 }

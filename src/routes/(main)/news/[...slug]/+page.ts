@@ -1,20 +1,25 @@
+import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ params }) => {
-	let slugs = params.slug.split('/');
-	const { default: post, metadata } = await import(`../../../../posts/${slugs[0]}/${slugs[1]}.md`);
+	const slugs = params.slug.split('/');
 
-	if (!post) {
+	try {
+		const { default: post, metadata } = await import(
+			`../../../../posts/${slugs[0]}/${slugs[1]}.md`
+		);
+
+		if (!post) error(404, 'Post not found');
+
 		return {
-			status: 404
+			metadata: {
+				...metadata,
+				readingTime: Math.max(1, Math.ceil(`${post}\n`.split(' ').length / 200))
+			},
+			post
 		};
+	} catch (e) {
+		if (e && typeof e === 'object' && 'status' in e) throw e;
+		error(404, 'Post not found');
 	}
-
-	return {
-		metadata: {
-			...metadata,
-			readingTime: Math.ceil(`${post}\n`.split(' ').length / 200)
-		},
-		post
-	};
 };

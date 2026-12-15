@@ -1,43 +1,65 @@
 <script>
+	import IconArrowUpRight from '@tabler/icons-svelte/icons/arrow-up-right';
+
 	let { data } = $props();
-	const entries = Object.entries(data.posts).sort(
-		(yearEntryA, yearEntryB) => parseInt(yearEntryB[0]) - parseInt(yearEntryA[0])
+	const entries = $derived(
+		Object.entries(data.posts).sort(
+			(yearEntryA, yearEntryB) => parseInt(yearEntryB[0]) - parseInt(yearEntryA[0])
+		)
 	);
 </script>
 
-<section class="py-12 md:py-16 px-4">
-	<div class="mb-12 max-w-2xl mx-auto">
-		<h1 class="font-extrabold text-3xl md:text-4xl text-center mb-3">OpenWars News Archive</h1>
-		<p class="text-center text-sm md:text-base">
-			OpenWars has a lot of story and even more to tell. You can find all posts here. Click on title
-			to open.
+<section class="mx-auto max-w-5xl px-4 py-16 sm:px-6 md:py-20">
+	<div class="mb-12 max-w-2xl">
+		<h1 class="display-title mt-2 text-4xl text-white md:text-5xl">OpenWars News Archive</h1>
+		<p class="mt-3 text-sm leading-relaxed text-zinc-400 md:text-base">
+			OpenWars has a lot of story and even more to tell. You can find all posts here. Click on a
+			title to open it.
 		</p>
 	</div>
-	<div class="max-w-4xl mx-auto">
-		{#each entries as year}
-			<div class="mb-6 border-l-4 rounded-r-md border-brand bg-zinc-800">
-				<h2
-					class="text-center text-zinc-100 tracking-tight text-sm font-bold px-4 py-3 bg-brand rounded-r-t-md"
-				>
+
+	{#each entries as year}
+		<div class="mb-10 last:mb-0">
+			<div class="mb-4 flex items-center gap-4">
+				<h2 class=" text-2xl font-medium uppercase tracking-wider text-white">
 					{year[0]}
 				</h2>
+				<span class="h-px flex-1 bg-line"></span>
+				<span class="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-zinc-400">
+					{year[1].length}
+					{year[1].length === 1 ? 'briefing' : 'briefings'}
+				</span>
+			</div>
+
+			<div class="space-y-3">
 				{#each year[1] as post}
-					<article class="px-6 py-5 bg-zinc-900 border-b border-zinc-800 last:border-b-0">
-						<h2 class="text-2xl md:text-3xl font-bold mb-2">
-							<a
-								class="hover:text-brand transition underline-offset-2 hover:underline"
-								href={post.link}
-								target="_blank"
-								rel="noopener noreferrer">{post.title}</a
-							>
-						</h2>
-						<p class="text-brand text-xs font-semibold mb-2">
-							Posted by {post.author} on {post.date}
-						</p>
-						<p class="text-sm">{post.description}</p>
+					<article
+						class="group relative overflow-hidden rounded-sm border border-line bg-panel/70 transition hover:border-brand/50 hover:bg-panel-2/70"
+					>
+						<span
+							class="absolute inset-y-0 left-0 w-0.5 bg-brand opacity-0 transition group-hover:opacity-100"
+							aria-hidden="true"
+						></span>
+						<div class="p-5 md:p-6">
+							<p class="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-brand-bright">
+								Posted by {post.author} · {post.date}
+							</p>
+							<h3 class="mt-2 text-xl font-medium uppercase tracking-wide text-white md:text-2xl">
+								<a
+									class="transition group-hover:text-brand-bright after:absolute after:inset-0"
+									href={post.link}>{post.title}</a
+								>
+							</h3>
+							<p class="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
+								{post.description}
+							</p>
+						</div>
+						<IconArrowUpRight
+							class="pointer-events-none absolute right-5 top-5 h-4 w-4 text-zinc-600 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-bright"
+						/>
 					</article>
 				{/each}
 			</div>
-		{/each}
-	</div>
+		</div>
+	{/each}
 </section>
